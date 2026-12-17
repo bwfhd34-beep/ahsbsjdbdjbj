@@ -1,34 +1,70 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <title>لوحة التحكم</title>
-    <style>
-        body { font-family: sans-serif; padding: 20px; }
-        form { display: flex; flex-direction: column; max-width: 400px; gap: 10px; }
-        input, button { padding: 10px; font-size: 16px; }
-    </style>
+  <meta charset="UTF-8">
+  <title>لوحة التحكم</title>
+  <style>
+    body { font-family: sans-serif; padding: 20px; }
+    form { display: flex; flex-direction: column; max-width: 400px; gap: 10px; margin-bottom: 30px; }
+    input, button { padding: 10px; font-size: 16px; }
+    .product-list { display: flex; flex-direction: column; gap: 10px; max-width: 400px; }
+    .product-item { display: flex; justify-content: space-between; align-items: center; border: 1px solid #ccc; padding: 10px; }
+  </style>
 </head>
 <body>
-    <h2>إضافة منتج جديد</h2>
-    <form id="productForm">
-        <input type="text" id="name" placeholder="اسم المنتج" required>
-        <input type="number" id="price" placeholder="السعر" required>
-        <input type="text" id="image" placeholder="رابط الصورة" required>
-        <button type="submit">حفظ المنتج</button>
-    </form>
-    <script>
-        document.getElementById('productForm').addEventListener('submit', function(e) {
-            e.preventDefault();
-            const products = JSON.parse(localStorage.getItem('products') || '[]');
-            products.push({
-                title: document.getElementById('name').value,
-                price: parseFloat(document.getElementById('price').value),
-                image: document.getElementById('image').value
-            });
-            localStorage.setItem('products', JSON.stringify(products));
-            alert('تم حفظ المنتج بنجاح!');
-        });
-    </script>
+
+  <h2>إضافة منتج جديد</h2>
+  <form id="productForm">
+    <input type="text" id="name" placeholder="اسم المنتج" required>
+    <input type="number" id="price" placeholder="السعر" required>
+    <input type="text" id="image" placeholder="رابط الصورة" required>
+    <button type="submit">حفظ المنتج</button>
+  </form>
+
+  <h2>المنتجات المخزنة</h2>
+  <div id="productList" class="product-list"></div>
+
+  <script>
+    function renderProducts() {
+      const productList = document.getElementById('productList');
+      productList.innerHTML = '';
+      const products = JSON.parse(localStorage.getItem('products')) || [];
+
+      products.forEach((product, index) => {
+        const item = document.createElement('div');
+        item.className = 'product-item';
+        item.innerHTML = `
+          <div>
+            <strong>${product.title}</strong> - ${product.price} ر.س
+          </div>
+          <button onclick="deleteProduct(${index})">حذف</button>
+        `;
+        productList.appendChild(item);
+      });
+    }
+
+    function deleteProduct(index) {
+      let products = JSON.parse(localStorage.getItem('products')) || [];
+      products.splice(index, 1);
+      localStorage.setItem('products', JSON.stringify(products));
+      renderProducts();
+    }
+
+    document.getElementById('productForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const products = JSON.parse(localStorage.getItem('products')) || [];
+      products.push({
+        title: document.getElementById('name').value,
+        price: parseFloat(document.getElementById('price').value),
+        image: document.getElementById('image').value
+      });
+      localStorage.setItem('products', JSON.stringify(products));
+      document.getElementById('productForm').reset();
+      renderProducts();
+      alert('تم حفظ المنتج بنجاح');
+    });
+
+    renderProducts();
+  </script>
 </body>
 </html>
