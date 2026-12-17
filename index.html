@@ -46,6 +46,42 @@
             margin: 24px auto;
             padding: 0 16px;
         }
+        /* قسم الإعلانات والتعريف بالموقع */
+        .promo-banner {
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            color: #fff;
+            padding: 22px;
+            border-radius: 12px;
+            margin-bottom: 18px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+        .promo-banner h2 {
+            font-size: 20px;
+            margin-bottom: 8px;
+        }
+        .promo-banner p {
+            font-size: 14px;
+            color: #e2e8f0;
+            line-height: 1.6;
+        }
+        .about-site {
+            background: #fff;
+            padding: 18px 20px;
+            border-radius: 12px;
+            margin-bottom: 24px;
+            border-right: 4px solid #2563eb;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        .about-site h3 {
+            font-size: 16px;
+            margin-bottom: 6px;
+            color: #111827;
+        }
+        .about-site p {
+            font-size: 14px;
+            color: #4b5563;
+            line-height: 1.6;
+        }
         /* لوحة التحكم */
         #adminPanel {
             display: none;
@@ -88,7 +124,7 @@
             width: 100%;
             margin-top: 8px;
         }
-        /* شبكة المنتجات */
+        /* شبكة المنتجات والأسعار */
         .products-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
@@ -163,7 +199,7 @@
         .empty-state {
             grid-column: 1 / -1;
             text-align: center;
-            padding: 60px 20px;
+            padding: 50px 20px;
             background: #fff;
             border-radius: 12px;
             color: #6b7280;
@@ -179,6 +215,18 @@
 </header>
 
 <div class="container">
+    <!-- بانر الإعلانات -->
+    <div id="promoBanner" class="promo-banner">
+        <h2>إعلانات وعروض المتجر</h2>
+        <p>تابع أحدث العروض والإعلانات الجديدة هنا فور توفرها، وتواصل معنا مباشرة لأي استفسار أو طلب.</p>
+    </div>
+
+    <!-- قسم تعريف الموقع -->
+    <div id="aboutSite" class="about-site">
+        <h3>عن الموقع</h3>
+        <p>منصة عرض وبيع مباشرة تتيح لصاحب المتجر إضافة المنتجات والأسعار بسهولة وتحديثها في أي وقت، مع إمكانية الطلب الفوري عبر الواتساب.</p>
+    </div>
+
     <!-- لوحة إضافة المنتجات -->
     <div id="adminPanel">
         <h2>إضافة منتج جديد</h2>
@@ -201,7 +249,7 @@
         <button class="save-btn" onclick="addProduct()">حفظ المنتج</button>
     </div>
 
-    <!-- قائمة المنتجات -->
+    <!-- خانة المنتجات والأسعار (فارغة افتراضياً حتى تضيف منتجاتك) -->
     <div id="productsGrid" class="products-grid"></div>
 </div>
 
@@ -209,7 +257,7 @@
     // رقم الواتساب الخاص بالمتجر (غيّره لرقمك مع رمز الدولة بدون +)
     const WHATSAPP_NUMBER = "966500000000";
 
-    // مصفوفة المنتجات الافتراضية فارغة تماماً
+    // تفريغ أي منتجات وأسعار سابقة وإبقاء الخانة فارغة حتى الإضافة اليدوية
     let products = JSON.parse(localStorage.getItem('store_products')) || [];
 
     function toggleAdmin() {
@@ -226,7 +274,7 @@
         grid.innerHTML = '';
 
         if (products.length === 0) {
-            grid.innerHTML = '<div class="empty-state">لا توجد منتجات حالياً. اضغط على "لوحة التحكم" لإضافة أول منتج.</div>';
+            grid.innerHTML = '<div class="empty-state">خانة المنتجات والأسعار فارغة حالياً. افتح "لوحة التحكم" لإضافة منتجاتك وأسعارها.</div>';
             return;
         }
 
@@ -277,7 +325,7 @@
         document.getElementById('prodPrice').value = '';
         document.getElementById('prodDesc').value = '';
         document.getElementById('prodImg').value = '';
-        alert('تم حفظ المنتج بنجاح!');
+        alert('تم حفظ المنتج والسعر بنجاح!');
     }
 
     function deleteProduct(index) {
@@ -288,7 +336,7 @@
         }
     }
 
-    // عرض المنتجات عند فتح الصفحة
+    // عرض خانة المنتجات والأسعار عند فتح الصفحة
     renderProducts();
 </script>
 
