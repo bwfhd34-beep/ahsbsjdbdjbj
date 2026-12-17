@@ -1,932 +1,296 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>متجر ألوان السيارات — بويات وأقلام لمسات حسب كود اللون</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg: #f7f8fa;
-      --surface: #ffffff;
-      --surface-alt: #f1f3f6;
-      --ink: #14181f;
-      --muted: #5c6675;
-      --line: #e3e7ed;
-      --accent: #b91c1c;
-      --accent-dark: #991b1b;
-      --accent-soft: #fef2f2;
-      --success: #15803d;
-      --whatsapp: #16a34a;
-      --radius: 14px;
-      --shadow: 0 10px 30px rgba(20, 24, 31, 0.06);
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: "Cairo", system-ui, -apple-system, sans-serif;
-      background: var(--bg);
-      color: var(--ink);
-      line-height: 1.65;
-    }
-    a { color: inherit; text-decoration: none; }
-    button, input, select, textarea { font-family: inherit; }
-    .container { width: min(1180px, 92%); margin: 0 auto; }
-
-    .top-bar {
-      background: var(--ink);
-      color: #fff;
-      font-size: 0.88rem;
-      padding: 8px 0;
-      text-align: center;
-    }
-
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--line);
-    }
-
-    .nav-wrap {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      padding: 14px 0;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 800;
-      font-size: 1.2rem;
-    }
-
-    .brand-badge {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, var(--accent), #ef4444);
-      color: #fff;
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 22px;
-      font-weight: 600;
-      font-size: 0.95rem;
-    }
-
-    .nav-links a:hover { color: var(--accent); }
-
-    .cart-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--ink);
-      color: #fff;
-      border: none;
-      padding: 10px 16px;
-      border-radius: 10px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .cart-count {
-      background: var(--accent);
-      color: #fff;
-      font-size: 0.8rem;
-      padding: 2px 8px;
-      border-radius: 999px;
-    }
-
-    .hero { padding: 46px 0 32px; }
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 24px;
-      align-items: stretch;
-    }
-
-    .hero-card {
-      background: linear-gradient(135deg, #14181f 0%, #262d3a 100%);
-      color: #fff;
-      border-radius: var(--radius);
-      padding: 34px;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 20px;
-    }
-
-    .tag {
-      display: inline-block;
-      width: fit-content;
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 600;
-    }
-
-    .hero h1 { font-size: clamp(1.7rem, 3.2vw, 2.5rem); line-height: 1.3; font-weight: 800; }
-    .hero p { color: #d7dde6; font-size: 1rem; }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      border: none;
-      border-radius: 10px;
-      padding: 12px 18px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: 0.2s ease;
-    }
-
-    .btn-primary { background: var(--accent); color: #fff; }
-    .btn-primary:hover { background: var(--accent-dark); }
-    .btn-light { background: #fff; color: var(--ink); }
-    .btn-whatsapp { background: var(--whatsapp); color: #fff; }
-    .btn-outline { background: transparent; border: 1px solid var(--line); color: var(--ink); }
-
-    .quick-code-box {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 26px;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 16px;
-    }
-
-    .quick-code-box h2 { font-size: 1.2rem; font-weight: 800; }
-
-    .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
-    .field label { font-size: 0.9rem; font-weight: 700; }
-    .field input, .field select, .field textarea {
-      width: 100%;
-      padding: 11px 13px;
-      border-radius: 10px;
-      border: 1px solid var(--line);
-      background: var(--bg);
-      font-size: 0.95rem;
-    }
-
-    .code-result {
-      background: var(--accent-soft);
-      border: 1px solid #fecaca;
-      color: var(--accent-dark);
-      padding: 12px;
-      border-radius: 10px;
-      font-size: 0.9rem;
-      font-weight: 700;
-      display: none;
-    }
-
-    section { padding: 36px 0; }
-    .section-head {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 22px;
-    }
-
-    .section-title { font-size: 1.55rem; font-weight: 800; }
-    .section-sub { color: var(--muted); font-size: 0.95rem; }
-
-    .products-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
-      gap: 20px;
-    }
-
-    .product-card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 18px;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
-    }
-
-    .product-thumb {
-      height: 150px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, var(--surface-alt), #e2e8f0);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 1.1rem;
-      color: var(--ink);
-      border: 1px dashed #cbd5e1;
-      text-align: center;
-      padding: 12px;
-      overflow: hidden;
-    }
-
-    .product-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      border-radius: 10px;
-    }
-
-    .product-title { font-size: 1.1rem; font-weight: 800; }
-    .product-desc { color: var(--muted); font-size: 0.9rem; }
-
-    .price-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-weight: 800;
-      font-size: 1.1rem;
-      color: var(--accent);
-    }
-
-    .product-actions { display: grid; gap: 8px; }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 18px;
-    }
-
-    .info-card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 22px;
-      box-shadow: var(--shadow);
-    }
-
-    .step-num {
-      width: 34px;
-      height: 34px;
-      border-radius: 999px;
-      background: var(--accent);
-      color: #fff;
-      font-weight: 800;
-      display: grid;
-      place-items: center;
-      margin-bottom: 12px;
-    }
-
-    .info-card h3 { font-size: 1.08rem; font-weight: 800; margin-bottom: 6px; }
-    .info-card p { color: var(--muted); font-size: 0.93rem; }
-
-    .drawer-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.55);
-      display: none;
-      justify-content: flex-start;
-      z-index: 60;
-    }
-
-    .drawer-backdrop.open { display: flex; }
-
-    .drawer {
-      width: min(430px, 100%);
-      height: 100%;
-      background: var(--surface);
-      padding: 22px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 20px;
-    }
-
-    .drawer-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid var(--line);
-      padding-bottom: 12px;
-    }
-
-    .close-btn {
-      background: var(--surface-alt);
-      border: none;
-      width: 34px;
-      height: 34px;
-      border-radius: 8px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .cart-item {
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 12px;
-      margin-bottom: 10px;
-      background: var(--bg);
-    }
-
-    .cart-item-top { display: flex; justify-content: space-between; gap: 10px; font-weight: 700; }
-    .cart-item-meta { font-size: 0.85rem; color: var(--muted); margin: 6px 0; }
-    .qty-controls { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
-    .qty-btn {
-      width: 28px;
-      height: 28px;
-      border-radius: 6px;
-      border: 1px solid var(--line);
-      background: #fff;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .total-box {
-      border-top: 1px solid var(--line);
-      padding-top: 14px;
-      margin-bottom: 14px;
-      display: flex;
-      justify-content: space-between;
-      font-size: 1.15rem;
-      font-weight: 800;
-    }
-
-    footer {
-      background: var(--ink);
-      color: #cbd5e1;
-      padding: 36px 0 24px;
-      margin-top: 40px;
-    }
-
-    .footer-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 24px;
-      margin-bottom: 24px;
-    }
-
-    footer h4 { color: #fff; margin-bottom: 10px; font-weight: 800; }
-    footer p, footer a { font-size: 0.9rem; display: block; margin-bottom: 6px; }
-
-    .copyright {
-      border-top: 1px solid rgba(255, 255, 255, 0.12);
-      padding-top: 16px;
-      text-align: center;
-      font-size: 0.85rem;
-      color: #94a3b8;
-    }
-
-    @media (max-width: 860px) {
-      .hero-grid { grid-template-columns: 1fr; }
-      .nav-links { display: none; }
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>متجر إلكتروني</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
+        }
+        body {
+            background-color: #f4f6f9;
+            color: #1f2937;
+            padding-bottom: 50px;
+        }
+        header {
+            background: #111827;
+            color: #fff;
+            padding: 16px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+        header h1 {
+            font-size: 20px;
+        }
+        .toggle-btn {
+            background: #2563eb;
+            color: #fff;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .container {
+            max-width: 1100px;
+            margin: 24px auto;
+            padding: 0 16px;
+        }
+        /* لوحة التحكم */
+        #adminPanel {
+            display: none;
+            background: #fff;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            margin-bottom: 28px;
+        }
+        #adminPanel h2 {
+            margin-bottom: 16px;
+            font-size: 18px;
+            color: #111827;
+        }
+        .form-group {
+            margin-bottom: 12px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+        .save-btn {
+            background: #10b981;
+            color: #fff;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 8px;
+        }
+        /* شبكة المنتجات */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        .product-card {
+            background: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s;
+        }
+        .product-card:hover {
+            transform: translateY(-3px);
+        }
+        .product-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            background: #e5e7eb;
+        }
+        .product-info {
+            padding: 16px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .product-title {
+            font-size: 17px;
+            font-weight: bold;
+            margin-bottom: 6px;
+        }
+        .product-desc {
+            font-size: 14px;
+            color: #6b7280;
+            margin-bottom: 12px;
+            line-height: 1.5;
+        }
+        .product-price {
+            font-size: 18px;
+            font-weight: bold;
+            color: #059669;
+            margin-bottom: 12px;
+        }
+        .card-actions {
+            display: flex;
+            gap: 8px;
+        }
+        .whatsapp-btn {
+            flex: 1;
+            background: #25d366;
+            color: #fff;
+            text-align: center;
+            text-decoration: none;
+            padding: 10px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        .delete-btn {
+            background: #ef4444;
+            color: #fff;
+            border: none;
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+        .empty-state {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 60px 20px;
+            background: #fff;
+            border-radius: 12px;
+            color: #6b7280;
+            font-size: 16px;
+        }
+    </style>
 </head>
 <body>
-  <div class="top-bar" id="topBarText">
-    تجهيز دقيق حسب كود لون السيارة أو رقم الشاصي — شحن لجميع المناطق
-  </div>
 
-  <header>
-    <div class="container nav-wrap">
-      <a href="#" class="brand">
-        <span class="brand-badge" id="brandBadge">أل</span>
-        <span id="brandName">ألوان السيارات</span>
-      </a>
+<header>
+    <h1>متجري</h1>
+    <button class="toggle-btn" onclick="toggleAdmin()">لوحة التحكم</button>
+</header>
 
-      <nav class="nav-links">
-        <a href="#products">المنتجات</a>
-        <a href="#steps">طريقة التجهيز</a>
-        <a href="#features">المميزات</a>
-        <a href="#reviews">آراء العملاء</a>
-        <a href="admin.html">لوحة التحكم</a>
-      </nav>
-
-      <button class="cart-btn" id="openCartBtn" type="button">
-        <span>السلة</span>
-        <span class="cart-count" id="cartCount">0</span>
-      </button>
+<div class="container">
+    <!-- لوحة إضافة المنتجات -->
+    <div id="adminPanel">
+        <h2>إضافة منتج جديد</h2>
+        <div class="form-group">
+            <label>اسم المنتج</label>
+            <input type="text" id="prodName" placeholder="مثال: سماعة بلوتوث">
+        </div>
+        <div class="form-group">
+            <label>السعر (ر.س)</label>
+            <input type="number" id="prodPrice" placeholder="مثال: 150">
+        </div>
+        <div class="form-group">
+            <label>وصف المنتج</label>
+            <textarea id="prodDesc" rows="2" placeholder="اكتب وصفاً مختصراً للمنتج..."></textarea>
+        </div>
+        <div class="form-group">
+            <label>رابط الصورة</label>
+            <input type="text" id="prodImg" placeholder="https://example.com/image.jpg">
+        </div>
+        <button class="save-btn" onclick="addProduct()">حفظ المنتج</button>
     </div>
-  </header>
 
-  <main>
-    <section class="hero">
-      <div class="container hero-grid">
-        <div class="hero-card">
-          <span class="tag" id="heroTag">مطابقة احترافية لكود الوكالة</span>
-          <h1 id="heroTitle">بويات وأقلام إزالة الخدوش وبخاخات مجهزة على كود سيارتك</h1>
-          <p id="heroDesc">
-            اختر المنتج المناسب لحالة البوية في سيارتك، أدخل كود اللون أو تواصل مباشرة عبر الواتساب للتأكد من الدرجة قبل التجهيز.
-          </p>
-          <div class="hero-actions">
-            <a href="#products" class="btn btn-primary">تصفح المنتجات</a>
-            <a id="heroWhatsappBtn" href="#" target="_blank" rel="noopener" class="btn btn-whatsapp">تواصل واتساب</a>
-          </div>
-        </div>
+    <!-- قائمة المنتجات -->
+    <div id="productsGrid" class="products-grid"></div>
+</div>
 
-        <div class="quick-code-box">
-          <div>
-            <h2>فحص سريع لكود اللون</h2>
-            <p class="section-sub">اكتب كود البوية أو موديل السيارة لتثبيته في طلبك</p>
-          </div>
+<script>
+    // رقم الواتساب الخاص بالمتجر (غيّره لرقمك مع رمز الدولة بدون +)
+    const WHATSAPP_NUMBER = "966500000000";
 
-          <div>
-            <div class="field">
-              <label for="quickCar">نوع السيارة والموديل</label>
-              <input type="text" id="quickCar" placeholder="مثال: كامري 2022 أو لاندكروزر 2021" />
-            </div>
-            <div class="field">
-              <label for="quickCode">كود اللون (Color Code)</label>
-              <input type="text" id="quickCode" placeholder="مثال: 040 أو 1G3" />
-            </div>
-            <button type="button" class="btn btn-light" style="width:100%; border:1px solid var(--line);" id="saveQuickCodeBtn">
-              حفظ الكود وتجهيزه
-            </button>
-          </div>
+    // مصفوفة المنتجات الافتراضية فارغة تماماً
+    let products = JSON.parse(localStorage.getItem('store_products')) || [];
 
-          <div class="code-result" id="quickCodeResult"></div>
-        </div>
-      </div>
-    </section>
-
-    <section id="products">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <h2 class="section-title">المنتجات المتوفرة</h2>
-            <p class="section-sub">أدخل كود اللون في كل منتج أو أضفه مباشرة إلى السلة</p>
-          </div>
-        </div>
-
-        <div class="products-grid" id="productsGrid"></div>
-      </div>
-    </section>
-
-    <section id="steps">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <h2 class="section-title">كيف يتم تجهيز طلبك؟</h2>
-            <p class="section-sub">خطوات واضحة وسريعة من اختيار الكود حتى الشحن</p>
-          </div>
-        </div>
-
-        <div class="grid-3">
-          <div class="info-card">
-            <div class="step-num">1</div>
-            <h3>إدخال كود اللون</h3>
-            <p>تجد كود البوية غالباً على ملصق باب السائق أو يمكننا مساعدتك في مطابقته عبر رقم الشاصي.</p>
-          </div>
-          <div class="info-card">
-            <div class="step-num">2</div>
-            <h3>خلط ومطابقة الدرجة</h3>
-            <p>نجهز اللون حسب المعادلة المعتمدة مع مراعاة اللمعة والوضوح المناسب لنوع المنتج.</p>
-          </div>
-          <div class="info-card">
-            <div class="step-num">3</div>
-            <h3>تغليف وشحن آمن</h3>
-            <p>نغلف العبوات بإحكام لحمايتها أثناء النقل ونرسلها إلى مدينتك بأسرع وقت.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="features">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <h2 class="section-title">لماذا يختارنا العملاء؟</h2>
-          </div>
-        </div>
-
-        <div class="grid-3">
-          <div class="info-card">
-            <h3>دقة في المطابقة</h3>
-            <p>اعتماد أكواد الألوان الرسمية لتقليل الفارق قدر الإمكان وتوفير حل عملي للخدوش والحكات.</p>
-          </div>
-          <div class="info-card">
-            <h3>سهولة الاستخدام</h3>
-            <p>خيارات مناسبة للخدوش الصغيرة واللمسات السريعة وكذلك للمساحات المتوسطة.</p>
-          </div>
-          <div class="info-card">
-            <h3>متابعة عبر الواتساب</h3>
-            <p>إمكانية إرسال صورة ملصق الباب أو استفسارك مباشرة قبل اعتماد التجهيز.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="reviews">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <h2 class="section-title">آراء العملاء</h2>
-          </div>
-        </div>
-
-        <div class="grid-3">
-          <div class="info-card">
-            <h3>أبو فهد — الرياض</h3>
-            <p>"طلبت قلم لمسات بكود السيارة، والنتيجة ممتازة للحكات الخفيفة والخدمة سريعة."</p>
-          </div>
-          <div class="info-card">
-            <h3>سالم العتيبي — جدة</h3>
-            <p>"تواصلت معهم بالواتساب للتأكد من كود اللون وتم التجهيز والشحن بشكل مرتب."</p>
-          </div>
-          <div class="info-card">
-            <h3>خالد المنصور — الدمام</h3>
-            <p>"البخاخ والورنيش عطوا نتيجة نظيفة جداً مقارنة بالسعر والتعامل الواضح."</p>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="container">
-      <div class="footer-grid">
-        <div>
-          <h4 id="footerBrand">ألوان السيارات</h4>
-          <p id="footerDesc">متجر إلكتروني متخصص في بويات السيارات واللمسات والرش حسب كود اللون.</p>
-        </div>
-        <div>
-          <h4>روابط سريعة</h4>
-          <a href="#products">المنتجات</a>
-          <a href="#steps">طريقة التجهيز</a>
-          <a href="#reviews">آراء العملاء</a>
-          <a href="admin.html">لوحة التحكم</a>
-        </div>
-        <div>
-          <h4>التواصل والسياسات</h4>
-          <p>واتساب: <span id="footerPhoneDisplay">+966500000000</span></p>
-          <p>يتم تجهيز الطلبات المخصصة حسب الكود المدخل بعد تأكيد البيانات.</p>
-        </div>
-      </div>
-      <div class="copyright">
-        جميع الحقوق محفوظة © <span id="yearNow"></span> — قالب متجر قابل للتخصيص
-      </div>
-    </div>
-  </footer>
-
-  <div class="drawer-backdrop" id="cartDrawer">
-    <div class="drawer">
-      <div>
-        <div class="drawer-head">
-          <h3>سلة المشتريات</h3>
-          <button class="close-btn" id="closeCartBtn" type="button">✕</button>
-        </div>
-
-        <div id="cartItemsContainer" style="margin-top: 14px;"></div>
-      </div>
-
-      <div>
-        <div class="total-box">
-          <span>الإجمالي</span>
-          <span id="cartTotal">0 ر.س</span>
-        </div>
-
-        <form id="checkoutForm">
-          <div class="field">
-            <label for="customerName">الاسم الكامل</label>
-            <input type="text" id="customerName" required placeholder="اكتب اسمك" />
-          </div>
-          <div class="field">
-            <label for="customerPhone">رقم الجوال</label>
-            <input type="tel" id="customerPhone" required placeholder="05xxxxxxxx" />
-          </div>
-          <div class="field">
-            <label for="customerCity">المدينة والعنوان</label>
-            <input type="text" id="customerCity" required placeholder="المدينة - الحي" />
-          </div>
-          <div class="field">
-            <label for="customerNotes">ملاحظات إضافية (اختياري)</label>
-            <textarea id="customerNotes" rows="2" placeholder="رقم الشاصي أو أي ملاحظة"></textarea>
-          </div>
-          <button type="submit" class="btn btn-whatsapp" style="width: 100%;">
-            إرسال الطلب عبر الواتساب
-          </button>
-        </form>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    const DEFAULT_CONFIG = {
-      storeName: "ألوان السيارات",
-      topBar: "تجهيز دقيق حسب كود لون السيارة أو رقم الشاصي — شحن لجميع المناطق",
-      heroTag: "مطابقة احترافية لكود الوكالة",
-      heroTitle: "بويات وأقلام إزالة الخدوش وبخاخات مجهزة على كود سيارتك",
-      heroDesc: "اختر المنتج المناسب لحالة البوية في سيارتك، أدخل كود اللون أو تواصل مباشرة عبر الواتساب للتأكد من الدرجة قبل التجهيز.",
-      whatsappNumber: "966500000000",
-      currency: "ر.س"
-    };
-
-    const DEFAULT_PRODUCTS = [
-      {
-        id: "touchup-pen",
-        title: "قلم إزالة الخدوش (حسب الكود)",
-        desc: "مناسب للخدوش الصغيرة وحكات الصدامات والأبواب بسهولة ودقة.",
-        price: 55,
-        badge: "قلم لمسات",
-        image: ""
-      },
-      {
-        id: "spray-can",
-        title: "بخاخ بوية حسب كود السيارة",
-        desc: "عبوة رش مجهزة على كود اللون للمساحات المتوسطة والقطع.",
-        price: 85,
-        badge: "بخاخ لون",
-        image: ""
-      },
-      {
-        id: "clear-coat",
-        title: "بخاخ ورنيش لمعة نهائية",
-        desc: "طبقة حماية ولمعة شفافة لتثبيت اللون وإعطائه مظهر لامع.",
-        price: 45,
-        badge: "ورنيش حماية",
-        image: ""
-      },
-      {
-        id: "full-kit",
-        title: "بكج اللمسات المتكامل",
-        desc: "يجمع بين اللون المجهز والورنيش وأدوات التنظيف والتجهيز.",
-        price: 135,
-        badge: "الأكثر طلباً",
-        image: ""
-      }
-    ];
-
-    function loadStoreConfig() {
-      const saved = JSON.parse(localStorage.getItem("store_config") || "{}");
-      return { ...DEFAULT_CONFIG, ...saved };
+    function toggleAdmin() {
+        const panel = document.getElementById('adminPanel');
+        panel.style.display = panel.style.display === 'block' ? 'none' : 'block';
     }
 
-    function normalizeProduct(item, idx) {
-      return {
-        id: String(item.id || `prod-${idx + 1}`),
-        title: item.title || item.name || "منتج بدون اسم",
-        desc: item.desc || item.description || item.details || "منتج مخصص حسب الطلب.",
-        price: Number(item.price) || 0,
-        badge: item.badge || item.category || item.tag || "متوفر",
-        image: item.image || item.img || item.imageUrl || ""
-      };
-    }
-
-    function loadProducts() {
-      const candidateKeys = ["products", "store_products", "car_paint_products", "items", "admin_products"];
-      for (const key of candidateKeys) {
-        const raw = localStorage.getItem(key);
-        if (!raw) continue;
-        try {
-          const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed) && parsed.length > 0) {
-            return parsed.map(normalizeProduct);
-          }
-        } catch (err) {}
-      }
-
-      for (let i = 0; i < localStorage.length; i++) {
-        const key = localStorage.key(i);
-        if (!key || key === "car_paint_cart") continue;
-        try {
-          const parsed = JSON.parse(localStorage.getItem(key));
-          if (Array.isArray(parsed) && parsed.length > 0 && parsed[0] && (parsed[0].title || parsed[0].name)) {
-            return parsed.map(normalizeProduct);
-          }
-        } catch (err) {}
-      }
-
-      return DEFAULT_PRODUCTS;
-    }
-
-    const STORE_CONFIG = loadStoreConfig();
-    const PRODUCTS = loadProducts();
-
-    let cart = JSON.parse(localStorage.getItem("car_paint_cart") || "[]");
-    let savedQuickCode = "";
-
-    const productsGrid = document.getElementById("productsGrid");
-    const cartDrawer = document.getElementById("cartDrawer");
-    const cartCount = document.getElementById("cartCount");
-    const cartItemsContainer = document.getElementById("cartItemsContainer");
-    const cartTotal = document.getElementById("cartTotal");
-    const heroWhatsappBtn = document.getElementById("heroWhatsappBtn");
-    const footerPhoneDisplay = document.getElementById("footerPhoneDisplay");
-
-    function applyConfigToUI() {
-      document.getElementById("yearNow").textContent = new Date().getFullYear();
-      document.getElementById("topBarText").textContent = STORE_CONFIG.topBar;
-      document.getElementById("brandName").textContent = STORE_CONFIG.storeName;
-      document.getElementById("footerBrand").textContent = STORE_CONFIG.storeName;
-      document.getElementById("brandBadge").textContent = STORE_CONFIG.storeName.trim().slice(0, 2) || "أل";
-      document.getElementById("heroTag").textContent = STORE_CONFIG.heroTag;
-      document.getElementById("heroTitle").textContent = STORE_CONFIG.heroTitle;
-      document.getElementById("heroDesc").textContent = STORE_CONFIG.heroDesc;
-      footerPhoneDisplay.textContent = "+" + STORE_CONFIG.whatsappNumber;
-      heroWhatsappBtn.href = `https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent("السلام عليكم، أستفسر عن تجهيز لون للسيارة.")}`;
-    }
-
-    function saveCart() {
-      localStorage.setItem("car_paint_cart", JSON.stringify(cart));
-      renderCart();
-    }
-
-    function renderThumb(p) {
-      if (p.image && (p.image.startsWith("http") || p.image.startsWith("data:image") || p.image.startsWith("/"))) {
-        return `<div class="product-thumb"><img src="${p.image}" alt="${p.title}" /></div>`;
-      }
-      return `<div class="product-thumb">${p.badge}</div>`;
+    function saveToStorage() {
+        localStorage.setItem('store_products', JSON.stringify(products));
     }
 
     function renderProducts() {
-      productsGrid.innerHTML = PRODUCTS.map((p) => `
-        <article class="product-card">
-          <div>
-            ${renderThumb(p)}
-            <h3 class="product-title" style="margin-top:12px;">${p.title}</h3>
-            <p class="product-desc">${p.desc}</p>
-          </div>
+        const grid = document.getElementById('productsGrid');
+        grid.innerHTML = '';
 
-          <div>
-            <div class="price-row" style="margin-bottom:10px;">
-              <span>السعر</span>
-              <span>${p.price} ${STORE_CONFIG.currency}</span>
-            </div>
+        if (products.length === 0) {
+            grid.innerHTML = '<div class="empty-state">لا توجد منتجات حالياً. اضغط على "لوحة التحكم" لإضافة أول منتج.</div>';
+            return;
+        }
 
-            <div class="field" style="margin-bottom:10px;">
-              <label for="code-${p.id}">كود اللون أو نوع السيارة</label>
-              <input type="text" id="code-${p.id}" placeholder="مثال: 040 - كامري" />
-            </div>
+        products.forEach((product, index) => {
+            const imgUrl = product.image && product.image.trim() !== ''
+                ? product.image
+                : 'https://via.placeholder.com/400x300?text=No+Image';
 
-            <div class="product-actions">
-              <button type="button" class="btn btn-primary" onclick="addProductToCart('${p.id}')">
-                إضافة إلى السلة
-              </button>
-              <button type="button" class="btn btn-outline" onclick="askWhatsappForProduct('${p.id}')">
-                تأكيد الكود عبر الواتساب
-              </button>
-            </div>
-          </div>
-        </article>
-      `).join("");
-    }
+            const waMessage = encodeURIComponent(`السلام عليكم، أريد طلب: ${product.name} - السعر: ${product.price} ر.س`);
+            const waLink = `https://wa.me/${WHATSAPP_NUMBER}?text=${waMessage}`;
 
-    window.addProductToCart = function(productId) {
-      const product = PRODUCTS.find((item) => item.id === productId);
-      if (!product) return;
-      const codeInput = document.getElementById(`code-${productId}`);
-      const colorCode = (codeInput.value || savedQuickCode || "غير محدد").trim();
-
-      const existingIndex = cart.findIndex(
-        (item) => item.id === product.id && item.colorCode === colorCode
-      );
-
-      if (existingIndex > -1) {
-        cart[existingIndex].qty += 1;
-      } else {
-        cart.push({
-          id: product.id,
-          title: product.title,
-          price: product.price,
-          colorCode,
-          qty: 1
+            const card = document.createElement('div');
+            card.className = 'product-card';
+            card.innerHTML = `
+                <img src="${imgUrl}" alt="${product.name}">
+                <div class="product-info">
+                    <div>
+                        <div class="product-title">${product.name}</div>
+                        <div class="product-desc">${product.desc}</div>
+                        <div class="product-price">${product.price} ر.س</div>
+                    </div>
+                    <div class="card-actions">
+                        <a href="${waLink}" target="_blank" class="whatsapp-btn">طلب عبر واتساب</a>
+                        <button class="delete-btn" onclick="deleteProduct(${index})">حذف</button>
+                    </div>
+                </div>
+            `;
+            grid.appendChild(card);
         });
-      }
-
-      saveCart();
-      openCart();
-    };
-
-    window.askWhatsappForProduct = function(productId) {
-      const product = PRODUCTS.find((item) => item.id === productId);
-      if (!product) return;
-      const codeInput = document.getElementById(`code-${productId}`);
-      const colorCode = (codeInput.value || savedQuickCode || "أحتاج مساعدة في معرفة الكود").trim();
-      const msg = `السلام عليكم، أرغب في طلب (${product.title}) - كود اللون/السيارة: ${colorCode}`;
-      window.open(`https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`, "_blank");
-    };
-
-    window.changeQty = function(index, delta) {
-      cart[index].qty += delta;
-      if (cart[index].qty <= 0) {
-        cart.splice(index, 1);
-      }
-      saveCart();
-    };
-
-    function renderCart() {
-      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
-      const totalPrice = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
-
-      cartCount.textContent = totalQty;
-      cartTotal.textContent = `${totalPrice} ${STORE_CONFIG.currency}`;
-
-      if (!cart.length) {
-        cartItemsContainer.innerHTML = `<p class="section-sub">السلة فارغة حالياً.</p>`;
-        return;
-      }
-
-      cartItemsContainer.innerHTML = cart.map((item, idx) => `
-        <div class="cart-item">
-          <div class="cart-item-top">
-            <span>${item.title}</span>
-            <span>${item.price * item.qty} ${STORE_CONFIG.currency}</span>
-          </div>
-          <div class="cart-item-meta">كود اللون / السيارة: <strong>${item.colorCode}</strong></div>
-          <div class="qty-controls">
-            <button type="button" class="qty-btn" onclick="changeQty(${idx}, -1)">-</button>
-            <span>${item.qty}</span>
-            <button type="button" class="qty-btn" onclick="changeQty(${idx}, 1)">+</button>
-          </div>
-        </div>
-      `).join("");
     }
 
-    function openCart() { cartDrawer.classList.add("open"); }
-    function closeCart() { cartDrawer.classList.remove("open"); }
+    function addProduct() {
+        const name = document.getElementById('prodName').value.trim();
+        const price = document.getElementById('prodPrice').value.trim();
+        const desc = document.getElementById('prodDesc').value.trim();
+        const image = document.getElementById('prodImg').value.trim();
 
-    document.getElementById("openCartBtn").addEventListener("click", openCart);
-    document.getElementById("closeCartBtn").addEventListener("click", closeCart);
-    cartDrawer.addEventListener("click", (e) => {
-      if (e.target === cartDrawer) closeCart();
-    });
+        if (!name || !price) {
+            alert('يرجى إدخال اسم المنتج والسعر على الأقل.');
+            return;
+        }
 
-    document.getElementById("saveQuickCodeBtn").addEventListener("click", () => {
-      const car = document.getElementById("quickCar").value.trim();
-      const code = document.getElementById("quickCode").value.trim();
-      const resultBox = document.getElementById("quickCodeResult");
+        products.push({ name, price, desc, image });
+        saveToStorage();
+        renderProducts();
 
-      if (!car && !code) {
-        resultBox.style.display = "block";
-        resultBox.textContent = "اكتب نوع السيارة أو كود اللون أولاً.";
-        return;
-      }
+        document.getElementById('prodName').value = '';
+        document.getElementById('prodPrice').value = '';
+        document.getElementById('prodDesc').value = '';
+        document.getElementById('prodImg').value = '';
+        alert('تم حفظ المنتج بنجاح!');
+    }
 
-      savedQuickCode = `${code || "بدون كود"} ${car ? `- ${car}` : ""}`.trim();
-      resultBox.style.display = "block";
-      resultBox.textContent = `تم حفظ البيانات: ${savedQuickCode} (سيتم استخدامها تلقائياً عند الإضافة للسلة)`;
-    });
+    function deleteProduct(index) {
+        if (confirm('هل أنت متأكد من حذف هذا المنتج؟')) {
+            products.splice(index, 1);
+            saveToStorage();
+            renderProducts();
+        }
+    }
 
-    document.getElementById("checkoutForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      if (!cart.length) {
-        alert("أضف منتجاً واحداً على الأقل إلى السلة.");
-        return;
-      }
-
-      const name = document.getElementById("customerName").value.trim();
-      const phone = document.getElementById("customerPhone").value.trim();
-      const city = document.getElementById("customerCity").value.trim();
-      const notes = document.getElementById("customerNotes").value.trim();
-
-      const itemsText = cart
-        .map((item, i) => `${i + 1}. ${item.title} | الكود: ${item.colorCode} | الكمية: ${item.qty} | السعر: ${item.price * item.qty} ${STORE_CONFIG.currency}`)
-        .join("\n");
-
-      const totalPrice = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
-
-      const message =
-`طلب جديد من المتجر:
-الاسم: ${name}
-الجوال: ${phone}
-المدينة/العنوان: ${city}
-
-المنتجات:
-${itemsText}
-
-الإجمالي: ${totalPrice} ${STORE_CONFIG.currency}
-ملاحظات: ${notes || "لا يوجد"}`;
-
-      window.open(`https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`, "_blank");
-    });
-
-    window.addEventListener("storage", () => {
-      location.reload();
-    });
-
-    applyConfigToUI();
+    // عرض المنتجات عند فتح الصفحة
     renderProducts();
-    renderCart();
-  </script>
+</script>
+
 </body>
 </html>
-
