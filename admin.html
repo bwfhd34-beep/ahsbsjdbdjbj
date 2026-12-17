@@ -105,6 +105,23 @@
       font-size: 0.95rem;
     }
 
+    .studio-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 6px;
+      flex-wrap: wrap;
+    }
+
+    .img-preview {
+      width: 54px;
+      height: 54px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1px solid var(--line);
+      display: none;
+    }
+
     .btn {
       display: inline-flex;
       align-items: center;
@@ -137,6 +154,23 @@
       align-items: flex-start;
       gap: 12px;
       flex-wrap: wrap;
+    }
+
+    .product-item-main {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .item-thumb {
+      width: 64px;
+      height: 64px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid var(--line);
+      flex-shrink: 0;
     }
 
     .badge {
@@ -220,8 +254,13 @@
             </div>
 
             <div class="field">
-              <label for="prodImage">رابط صورة المنتج (اختياري)</label>
-              <input type="url" id="prodImage" placeholder="https://example.com/image.jpg" />
+              <label for="prodImage">صورة المنتج من الاستوديو أو رابط مباشر (اختياري)</label>
+              <input type="text" id="prodImage" placeholder="https://example.com/image.jpg أو اختر من الاستوديو" />
+              <input type="file" id="studioFileInput" accept="image/*" style="display:none;" />
+              <div class="studio-bar">
+                <button type="button" class="btn btn-outline" id="chooseStudioBtn">اختيار من الاستوديو</button>
+                <img id="prodImgPreview" class="img-preview" alt="معاينة الصورة" />
+              </div>
             </div>
 
             <div class="actions-row">
@@ -350,12 +389,74 @@
       currency: "ر.س"
     };
 
+    let pickedStudioImage = "";
+
     function showToast(text) {
       const toast = document.getElementById("toast");
       toast.textContent = text;
       toast.classList.add("show");
       setTimeout(() => toast.classList.remove("show"), 2200);
     }
+
+    function cleanImageInput(raw) {
+      if (!raw || typeof raw !== "string") return "";
+      const trimmed = raw.trim();
+      if (trimmed.startsWith("data:image/")) return trimmed;
+      const match = trimmed.match(/https?:\/\/[^\s\)\]"'<>]+/i);
+      const url = match ? match[0] : trimmed;
+      if (url.startsWith("http://") || url.startsWith("https://") || url.startsWith("/")) {
+        return url;
+      }
+      return "";
+    }
+
+    function setPreviewImage(src) {
+      const preview = document.getElementById("prodImgPreview");
+      const cleaned = cleanImageInput(src);
+      if (cleaned) {
+        preview.src = cleaned;
+        preview.style.display = "block";
+      } else {
+        preview.src = "";
+        preview.style.display = "none";
+      }
+    }
+
+    document.getElementById("chooseStudioBtn").addEventListener("click", () => {
+      document.getElementById("studioFileInput").click();
+    });
+
+    document.getElementById("prodImage").addEventListener("input", (e) => {
+      pickedStudioImage = "";
+      setPreviewImage(e.target.value);
+    });
+
+    document.getElementById("studioFileInput").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement("canvas");
+          const maxW = 640;
+          const scale = img.width > maxW ? maxW / img.width : 1;
+          canvas.width = img.width * scale;
+          canvas.height = img.height * scale;
+
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+          pickedStudioImage = canvas.toDataURL("image/jpeg", 0.72);
+          document.getElementById("prodImage").value = "صورة مختارة من الاستوديو";
+          setPreviewImage(pickedStudioImage);
+          showToast("تم اختيار الصورة من الاستوديو");
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
 
     function getProducts() {
       const raw = localStorage.getItem("products");
@@ -401,20 +502,26 @@
         return;
       }
 
-      container.innerHTML = list.map((item, index) => `
-        <div class="product-list-item">
-          <div>
-            <span class="badge">${item.badge || "منتج"}</span>
-            <h3 style="font-size:1.05rem; font-weight:800;">${item.title}</h3>
-            <p style="color:var(--muted); font-size:0.9rem;">${item.desc}</p>
-            <div class="price-tag">${item.price} ${cfg.currency}</div>
+      container.innerHTML = list.map((item, index) => {
+        const imgSrc = cleanImageInput(item.image || "");
+        return `
+          <div class="product-list-item">
+            <div class="product-item-main">
+              ${imgSrc ? `<img src="${imgSrc}" alt="${item.title}" class="item-thumb" onerror="this.style.display='none'" />` : ""}
+              <div>
+                <span class="badge">${item.badge || "منتج"}</span>
+                <h3 style="font-size:1.05rem; font-weight:800;">${item.title}</h3>
+                <p style="color:var(--muted); font-size:0.9rem;">${item.desc}</p>
+                <div class="price-tag">${item.price} ${cfg.currency}</div>
+              </div>
+            </div>
+            <div class="actions-row">
+              <button type="button" class="btn btn-outline" onclick="editProduct(${index})">تعديل</button>
+              <button type="button" class="btn btn-danger" onclick="deleteProduct(${index})">حذف</button>
+            </div>
           </div>
-          <div class="actions-row">
-            <button type="button" class="btn btn-outline" onclick="editProduct(${index})">تعديل</button>
-            <button type="button" class="btn btn-danger" onclick="deleteProduct(${index})">حذف</button>
-          </div>
-        </div>
-      `).join("");
+        `;
+      }).join("");
     }
 
     window.editProduct = function(index) {
@@ -422,12 +529,17 @@
       const item = list[index];
       if (!item) return;
 
+      const cleanedImg = cleanImageInput(item.image || "");
+      pickedStudioImage = cleanedImg.startsWith("data:image/") ? cleanedImg : "";
+
       document.getElementById("editIndex").value = index;
       document.getElementById("prodTitle").value = item.title;
       document.getElementById("prodBadge").value = item.badge || "";
       document.getElementById("prodPrice").value = item.price;
       document.getElementById("prodDesc").value = item.desc;
-      document.getElementById("prodImage").value = item.image || "";
+      document.getElementById("prodImage").value = pickedStudioImage ? "صورة مختارة من الاستوديو" : cleanedImg;
+      setPreviewImage(cleanedImg);
+
       document.getElementById("formHeading").textContent = "تعديل المنتج";
       document.getElementById("submitProdBtn").textContent = "تحديث المنتج";
       document.getElementById("cancelEditBtn").style.display = "inline-flex";
@@ -442,7 +554,10 @@
 
     document.getElementById("cancelEditBtn").addEventListener("click", () => {
       document.getElementById("productForm").reset();
+      document.getElementById("studioFileInput").value = "";
       document.getElementById("editIndex").value = "-1";
+      pickedStudioImage = "";
+      setPreviewImage("");
       document.getElementById("formHeading").textContent = "إضافة منتج جديد";
       document.getElementById("submitProdBtn").textContent = "حفظ المنتج";
       document.getElementById("cancelEditBtn").style.display = "none";
@@ -452,6 +567,7 @@
       e.preventDefault();
       const list = getProducts();
       const editIndex = Number(document.getElementById("editIndex").value);
+      const finalImage = pickedStudioImage || cleanImageInput(document.getElementById("prodImage").value);
 
       const newItem = {
         id: editIndex > -1 && list[editIndex]?.id ? list[editIndex].id : "prod-" + Date.now(),
@@ -459,7 +575,7 @@
         badge: document.getElementById("prodBadge").value.trim(),
         price: Number(document.getElementById("prodPrice").value),
         desc: document.getElementById("prodDesc").value.trim(),
-        image: document.getElementById("prodImage").value.trim()
+        image: finalImage
       };
 
       if (editIndex > -1) {
